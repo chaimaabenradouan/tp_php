@@ -1,0 +1,105 @@
+:root {
+  --fond: #f3f5f8;
+  --carte: #ffffff;
+  --encre: #18222e;
+  --encre-douce: #5b6877;
+  --bordure: #dde3ea;
+  --primaire: #1d4e89;
+  --primaire-fonce: #153a69;
+  --danger: #b42318;
+  --succes-fond: #e7f5ec;
+  --succes: #176b35;
+  --erreur-fond: #fdecea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+.entete { background: var(--primaire); color: #fff; padding: 1.1rem 0; }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; }
+.entete strong { font-size: 1.15rem; font-weight: 600; }
+.entete span { opacity: .8; font-size: .9rem; }
+.conteneur { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+main.conteneur { padding-top: 2rem; padding-bottom: 3rem; }
+
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; font-weight: 600; }
+.sous-titre { color: var(--encre-douce); margin: 0 0 1.5rem; }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(24, 34, 46, .06);
+}
+.barre { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--bordure); }
+.recherche { display: flex; gap: .5rem; flex: 1; min-width: 240px; max-width: 420px; }
+.recherche input { flex: 1; }
+
+input {
+  font: inherit;
+  padding: .55rem .75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--encre);
+  width: 100%;
+}
+input:focus { outline: 2px solid var(--primaire); outline-offset: 1px; border-color: var(--primaire); }
+
+.btn {
+  font: inherit;
+  font-weight: 500;
+  display: inline-block;
+  padding: .5rem .9rem;
+  border-radius: 6px;
+  border: 1px solid var(--primaire);
+  background: var(--primaire);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--primaire-fonce); border-color: var(--primaire-fonce); }
+.btn:focus-visible { outline: 2px solid var(--primaire); outline-offset: 2px; }
+.btn-clair { background: #fff; color: var(--primaire); border-color: var(--bordure); }
+.btn-clair:hover { background: var(--fond); border-color: var(--primaire); }
+.btn-danger { background: #fff; color: var(--danger); border-color: var(--bordure); }
+.btn-danger:hover { background: #fdecea; border-color: var(--danger); }
+.btn-petit { padding: .3rem .65rem; font-size: .9rem; }
+
+.tableau { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .85rem; font-weight: 600; color: var(--encre-douce); padding: .75rem 1rem; background: #f8fafc; border-bottom: 1px solid var(--bordure); }
+td { padding: .75rem 1rem; border-bottom: 1px solid var(--bordure); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f8fafc; }
+.identite { display: flex; align-items: center; gap: .75rem; font-weight: 500; }
+.pastille {
+  width: 36px; height: 36px; flex: none;
+  border-radius: 50%;
+  background: #e3ecf7; color: var(--primaire);
+  display: grid; place-items: center; font-weight: 600;
+}
+.filiere { display: inline-block; padding: .15rem .6rem; border-radius: 999px; background: #eef2f6; font-size: .88rem; }
+.actions { display: flex; gap: .5rem; justify-content: flex-end; }
+.actions form { margin: 0; }
+th.droite { text-align: right; }
+.vide { text-align: center; color: var(--encre-douce); padding: 2.5rem 1rem; }
+
+.message { padding: .75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.ok { background: var(--succes-fond); color: var(--succes); }
+.erreur { background: var(--erreur-fond); color: var(--danger); }
+
+.formulaire { max-width: 520px; padding: 1.5rem; }
+.champ { margin-bottom: 1rem; }
+.champ label { display: block; font-weight: 500; margin-bottom: .3rem; }
+.boutons { display: flex; gap: .75rem; margin-top: 1.5rem; }
+
+@media (max-width: 600px) {
+  .entete span { display: none; }
+  h1 { font-size: 1.35rem; }
+}
