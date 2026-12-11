@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS tp03_chat
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE tp03_chat;
+
+CREATE TABLE IF NOT EXISTS messages (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    pseudo     VARCHAR(20)  NOT NULL,
+    contenu    VARCHAR(500) NOT NULL,
+    created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
